@@ -4,6 +4,43 @@
 
 ---
 
+## 设计方案与交付文档
+
+| 文档 | 说明 |
+| :--- | :--- |
+| [系统开发与架构设计方案（PROJECT_SPEC.md）](./PROJECT_SPEC.md) | 系统总体架构、数据库建模、核心风控与提单引擎规格、前后端交互及 2.10.10 验收标准 |
+| [5 分钟现场评审演示剧本（ACCEPTANCE_GUIDE.md）](./docs/ACCEPTANCE_GUIDE.md) | 面向业务评审的逐句演示对话文本、演示附件路径、界面核对点与数据重置指南 |
+
+---
+
+## 系统效果截图
+
+### 1. 系统登录与演示账号一键切换
+![系统登录与演示账号一键切换](docs/screenshots/01-login.png)
+
+### 2. 商贸订单中心与右下角智能提单悬浮窗
+![商贸订单中心与右下角智能提单悬浮窗](docs/screenshots/02-order-center-floating.png)
+
+### 3. 全屏工作台 — 自然语言多轮对话提单（钢材场景）
+![全屏工作台自然语言提单](docs/screenshots/03-workbench-nl-steel.png)
+
+### 4. 全屏工作台 — 单据 OCR 解析、原图 BBox 定位高亮与超额预警（水泥场景）
+![全屏工作台OCR与超额预警](docs/screenshots/04-workbench-ocr-over-quota.png)
+
+### 5. Excel 批量导入数据中心 — 异常行红标校验
+![Excel批量导入异常标红](docs/screenshots/05-batch-import-errors.png)
+
+### 6. Excel 批量导入数据中心 — 行内修复与并发批量提单成功
+![Excel批量导入修复并提单成功](docs/screenshots/06-batch-import-submitted.png)
+
+### 7. 审批人视图 — 超额特批详情抽屉与履约额度快照
+![审批人详情抽屉与额度快照](docs/screenshots/07-order-drawer-approver.png)
+
+### 8. 系统管理员中心 — 合同台账、物料别名库、风控与 AI 参数治理
+![系统管理员治理中心](docs/screenshots/08-admin-console.png)
+
+---
+
 ## 系统架构概览
 
 ```mermaid
