@@ -1,0 +1,42 @@
+# GPU 生产模式覆盖编排：挂载 NVIDIA GPU 运行独立 MinerU 解析容器，并关闭 Mock 模式
+# 启动命令：docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.gpu.yml up -d --build
+
+services:
+  mineru-api:
+    image: ${MINERU_GPU_IMAGE:-registry.cn-hangzhou.aliyuncs.com/mineru/mineru-api:latest}
+    container_name: trade-copilot-mineru-gpu
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8888"
+    environment:
+      MINERU_DEVICE_MODE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:8888/health || curl -sf http://127.0.0.1:8888/docs || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    environment:
+      MOCK_AI_MODE: "false"
+      MINERU_API_URL: http://mineru-api:8888/api/v4
+      CELERY_TASK_ALWAYS_EAGER: ${CELERY_TASK_ALWAYS_EAGER:-false}
+    depends_on:
+      mineru-api:
+        condition: service_started
+
+  celery-worker:
+    environment:
+      MOCK_AI_MODE: "false"
+      MINERU_API_URL: http://mineru-api:8888/api/v4
+    depends_on:
+      mineru-api:
+        condition: service_started
